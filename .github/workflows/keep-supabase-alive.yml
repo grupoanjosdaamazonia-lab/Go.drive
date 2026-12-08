@@ -18,7 +18,7 @@ jobs:
         run: |
           curl -fsS -o /dev/null \
             -H "apikey: $SUPABASE_KEY" \
-            "https://xpphdsstndoblwwogmwm.supabase.co/rest/v1/campaigns?select=*&limit=1"
+            "https://xpphdsstndoblwwogmwm.supabase.co/rest/v1/campanhas?select=*&limit=1"
 
       - name: Manter o workflow ativo
         env:
