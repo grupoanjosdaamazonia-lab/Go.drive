@@ -1,0 +1,26 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Ping Go.Drive
+        env:
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: |
+          curl -fsS -o /dev/null \
+            -H "apikey: $SUPABASE_KEY" \
+            "https://xpphdsstndoblwwogmwm.supabase.co/rest/v1/SUA_TABELA?select=*&limit=1"
+
+      - name: Manter o workflow ativo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable keep-supabase-alive.yml --repo ${{ github.repository }}
